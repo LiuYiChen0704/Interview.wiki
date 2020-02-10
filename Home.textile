@@ -74,4 +74,18 @@ spark.sql.shuffle.partitions:150
 spark.default.parallesism:150
 
 
+pipeline调优：
+基础版FI只有45g内存，却要跑200多个pipeline，机器学习pipeline资源占用大。
+
+统一规划、按需分配
+动态启停、节省资源
+支持按域隔离
+支持自定义资源池
+
+资源池实例数确定：
+计算这个pipeline的资源使用率pipelineRatio，使用率计算公式为：pipeline运行预计运行时间/pipeline周期
+计算这个pool对应的所有pipeline
+actor size=sum(pipelineRatio1 ,2...)/0.8
+0.8表示为资源池预留20%余量
+
 
