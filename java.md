@@ -47,5 +47,5 @@ ThreadLocal实现了两层level的隔离：
     }
 
 
-
+很多开源框架大量使用了ThreadLocal，如spring、hibernate，常见的有事务管理，会话连接，数据库连接，如Connection  Session。
 
