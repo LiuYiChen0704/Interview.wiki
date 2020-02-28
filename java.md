@@ -29,7 +29,7 @@ waiting on <地址> 目标：使用synchronized申请对象锁成功后,释放�
 
 
 2.ThreadLocal
-ThreadLcoal必须复写初始化值的函数。初始化时必须使用new 类()才能保证。
+ThreadLcoal必须复写初始化值的函数（initialValue默认返回null值）。初始化时必须使用new 类()才能保证。
 
 每个线程有个自己的ThreadLocalMap。
 ThreadLocal实例一般是private static 修饰。
