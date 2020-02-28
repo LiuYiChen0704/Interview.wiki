@@ -29,6 +29,7 @@ waiting on <地址> 目标：使用synchronized申请对象锁成功后,释放�
 
 
 2.ThreadLocal
+
 每个线程有个自己的ThreadLocalMap。
 ThreadLocal实例一般是private static 修饰。
 
