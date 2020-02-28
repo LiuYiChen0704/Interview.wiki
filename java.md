@@ -23,3 +23,27 @@ waiting on <地址> 目标：使用synchronized申请对象锁成功后,释放�
 
 线程状态BLOCKED,线程动作wait on monitor entry,调用修饰waiting to lock总是一起出现。此时表示未获取到锁，正在进入区等待。
 
+
+
+
+
+
+2.ThreadLocal
+每个线程有个自己的ThreadLocalMap。
+ThreadLocal实例一般是private static 修饰。
+
+Thread类:
+ThreadLocal.ThreadLocalMap threadLocals = null;
+使用ThreadLocal能不能实现线程独立的变量，是需要看具体实现的，初始化时必须使用new Object()才能保证。
+
+ThreadLocal实现了两层level的隔离：
+纵向隔离： 线程与线程之间的隔离，这个靠每个Thread线程实例有自己的ThreadLocalMap。因为每个线程（Thread）在进行对象访问时，访问的都是各自线程自己的ThreadLocalMap。
+横向隔离： 同个线程不同ThreadLocal实例的隔离，靠本线程的ThreadLocalMap，这个map key是ThreadLocal实例，value是存储的具体的业务值。
+这一点由ThreadLocalMap在存储时，采用当前ThreadLocal的实例作为key来保证。
+    void createMap(Thread t, T firstValue) {
+        t.inheritableThreadLocals = new ThreadLocalMap(this, firstValue);
+    }
+
+
+
+
