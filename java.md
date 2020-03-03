@@ -70,3 +70,5 @@ ThreadLocal实现了两层level的隔离：
 
 4.线程池的各个参数（阻塞队列、拒绝策略）
 5.ThreadLocal内存泄漏问题
+(1)使用完线程共享变量后，显示调用ThreadLocalMap.remove方法清除线程共享变量；
+(2)JDK建议ThreadLocal定义为private static，这样ThreadLocal的弱引用问题则不存在了。
